@@ -1,27 +1,45 @@
 """
-Project configuration.
+Project configuration module.
+
+Loads environment variables from the .env file and makes them
+available throughout the application.
 """
 
+import os
 from pathlib import Path
 
-# Project Root
+from dotenv import load_dotenv
+
+# Project root directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Data directories
-DATA_DIR = BASE_DIR / "data"
+# Load environment variables
+load_dotenv(BASE_DIR / ".env")
 
-RAW_DATA_DIR = DATA_DIR / "raw"
-PROCESSED_DATA_DIR = DATA_DIR / "processed"
-ARCHIVE_DATA_DIR = DATA_DIR / "archive"
-
-# Logs
-LOG_DIR = BASE_DIR / "logs"
-
-# Database
-DATABASE_DIR = BASE_DIR / "database"
-
-# Documentation
-DOCS_DIR = BASE_DIR / "docs"
-
+# ==========================================
 # NSE
-NSE_BASE_URL = "https://www.nse.co.ke/wp-content/uploads/"
+# ==========================================
+
+NSE_BASE_URL = os.getenv("NSE_BASE_URL")
+
+# ==========================================
+# Directories
+# ==========================================
+
+RAW_DATA_DIR = BASE_DIR / os.getenv("RAW_DATA_DIR")
+
+PROCESSED_DATA_DIR = BASE_DIR / os.getenv("PROCESSED_DATA_DIR")
+
+ARCHIVE_DIR = BASE_DIR / os.getenv("ARCHIVE_DIR")
+
+# ==========================================
+# Database
+# ==========================================
+
+DB_CONFIG = {
+    "host": os.getenv("DB_HOST"),
+    "port": os.getenv("DB_PORT"),
+    "database": os.getenv("DB_NAME"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+}
